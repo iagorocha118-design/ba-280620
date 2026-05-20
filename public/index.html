@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-Basket Sniper V31 Worker Edition</title>
+<style>
+:root{--bg:#05070d;--p:#101827;--o:#ff7a18;--y:#ffb000;--g:#20ff9f;--c:#31c7ff;--r:#ff4f6d;--m:#9fb2d8}
+*{box-sizing:border-box}
+body{margin:0;color:#fff;font-family:Arial;background:radial-gradient(circle at 12% 4%,#69310f88,transparent 22%),radial-gradient(circle at 92% 10%,#12628266,transparent 30%),linear-gradient(135deg,#05070d,#07111f 58%,#02040a);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;opacity:.09;background-image:linear-gradient(90deg,transparent 48%,#fff 50%,transparent 52%),linear-gradient(0deg,transparent 48%,#fff 50%,transparent 52%);background-size:90px 90px;pointer-events:none}
+body:after{content:"🏀";position:fixed;right:-90px;bottom:-130px;font-size:360px;opacity:.07;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1660px;margin:auto;padding:22px}
+.head{display:grid;grid-template-columns:1fr 390px;gap:22px;margin-bottom:20px}
+.brand{display:flex;gap:14px;align-items:center}.ball{width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffca7a,#ff7a18 45%,#8d2a08);box-shadow:0 0 35px #ff7a1877}
+.k{letter-spacing:7px;color:var(--g);font-weight:900;font-size:13px}
+h1{font-size:clamp(38px,5vw,76px);margin:0;background:linear-gradient(90deg,#fff,#ffb36b,#31c7ff);-webkit-background-clip:text;color:transparent}
+.sub{color:var(--m);font-size:18px;margin-top:12px;line-height:1.45}
+.box,.game,.empty{background:#101827cc;backdrop-filter:blur(18px);border:1px solid #789eff2e;border-radius:24px;padding:20px;box-shadow:0 20px 60px #0007}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--r);margin-right:10px}.dot.ok{background:var(--g);box-shadow:0 0 24px var(--g)}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.stat{background:#0006;border-radius:16px;padding:12px}.stat span{display:block;color:var(--m);font-size:12px}.stat b{font-size:24px}
+.layout{display:grid;grid-template-columns:385px 1fr 320px;gap:20px}
+label{display:block;color:var(--m);font-size:13px;margin:12px 0 7px}
+input,textarea{width:100%;background:#0007;color:#fff;border:1px solid #ffffff1a;border-radius:14px;padding:12px}
+textarea{height:75px;font-family:monospace;font-size:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{width:100%;border:0;border-radius:16px;padding:14px;font-weight:950;cursor:pointer;color:#071018;background:linear-gradient(135deg,var(--o),var(--y))}
+.btn2{background:linear-gradient(135deg,var(--c),var(--g));margin-top:10px}
+.note{border:1px solid #ff7a1866;background:#50230c66;padding:14px;border-radius:16px;margin:16px 0;color:#ffe9d0;line-height:1.35}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.tab{background:#ffffff0e;border:1px solid #ffffff1a;border-radius:999px;padding:12px 17px;font-weight:900;color:#dce8ff;cursor:pointer}.tab.active{background:linear-gradient(135deg,var(--o),var(--y));color:#111}
+.game{margin-bottom:14px}.elite{border-color:#20ff9faa}.premium{border-color:#ffd16699}.risk{border-color:#ff4f6d88}
+.gt{display:flex;justify-content:space-between;gap:12px}.teams{font-size:23px;font-weight:950}.meta{color:var(--m);margin-top:7px;font-size:13px}
+.badge{display:inline-flex;border-radius:999px;padding:10px 13px;font-weight:950;white-space:nowrap}.be{color:#8dffd5;background:#20ff9f22;border:1px solid #20ff9f77}.bp{color:#ffe19a;background:#ffd16622;border:1px solid #ffd16677}.br{color:#ff9bad;background:#ff4f6d22;border:1px solid #ff4f6d77}
+.metrics{display:grid;grid-template-columns:repeat(7,minmax(92px,1fr));gap:9px;margin-top:16px}.metric{background:#0006;border:1px solid #fff1;border-radius:14px;padding:11px}.metric span{display:block;color:var(--m);font-size:11px}.metric b{font-size:18px}
+.reason{margin-top:13px;line-height:1.42;color:#dce8ff}.actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}.actions button{padding:10px 13px;border-radius:12px;border:1px solid #fff2;background:#fff1;color:#fff;font-weight:800;cursor:pointer}
+.rank{display:grid;gap:12px}.rankItem{background:#0005;border:1px solid #fff1;border-radius:16px;padding:13px}.rankItem small{color:var(--m)}
+.debug{white-space:pre-wrap;font-family:monospace;font-size:12px;background:#0006;border-radius:15px;padding:12px;color:#adc1ff;max-height:220px;overflow:auto}
+.toast{position:fixed;right:20px;bottom:20px;background:#09261b;border:1px solid #20ff9f88;border-radius:18px;padding:16px;display:none;font-weight:900;z-index:5}
+@media(max-width:1180px){.head,.layout{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="head">
+  <div>
+    <div class="brand"><div class="ball"></div><div><div class="k">E-BASKET SNIPER V31 WORKER EDITION</div><h1>PACE WORKER PRO</h1></div></div>
+    <div class="sub">Arquitetura correta: backend persistente coleta o feed, mantém cache e o painel só consome JSON limpo. Feito para parar de cair na Vercel.</div>
+  </div>
+  <div class="box">
+    <b><span id="dot" class="dot"></span><span id="statusText">Conectando...</span></b>
+    <div id="clock" style="color:var(--m);margin-top:8px">--:--:--</div>
+    <div class="sg"><div class="stat"><span>Jogos reais</span><b id="realCount">0</b></div><div class="stat"><span>Sinais</span><b id="signalCount">0</b></div><div class="stat"><span>Elite</span><b id="eliteCount">0</b></div></div>
+  </div>
+</div>
+<div class="layout">
+  <aside class="box">
+    <h2>Scanner</h2>
+    <label>URL do Backend Worker</label>
+    <input id="backendUrl" value="http://localhost:3001">
+    <button class="btn" id="saveBtn">ATUALIZAR AGORA</button>
+    <button class="btn btn2" id="soundBtn">ATIVAR ALERTA SONORO</button>
+    <div class="note"><b>Regra minerada:</b><br>ELITE MAX: HT 85+, Q3 40+, pace sustentável.<br>PREMIUM: HT 72–84, Q3 30+, Q4 vivo.<br>RISCO: HT baixo, queda de pace ou Q4 travando.</div>
+    <h3>Overs prioritários</h3>
+    <div class="row"><div><label>Over 1</label><input id="over1" value="136.5"></div><div><label>Over 2</label><input id="over2" value="139.5"></div></div>
+    <label>Over 3</label><input id="over3" value="141.5">
+    <h3>Odds</h3>
+    <div class="row"><div><label>Odd mín.</label><input id="oddMin" value="1.55"></div><div><label>Odd máx.</label><input id="oddMax" value="1.89"></div></div>
+    <h3>Ritmo</h3>
+    <div class="row"><div><label>HT elite</label><input id="htElite" value="85"></div><div><label>HT premium</label><input id="htPremium" value="72"></div></div>
+    <div class="row"><div><label>Q3 elite</label><input id="q3Elite" value="40"></div><div><label>Q3 premium</label><input id="q3Premium" value="30"></div></div>
+    <label>Atualizar painel a cada segundos</label><input id="refreshSec" value="4">
+  </aside>
+  <main>
+    <div class="tabs"><span class="tab active" data-tab="best">🏆 Melhores</span><span class="tab" data-tab="elite">🔥 Elite</span><span class="tab" data-tab="premium">⚡ Premium</span><span class="tab" data-tab="all">🏀 Todos Reais</span></div>
+    <div id="list" class="empty"><h2>Carregando worker...</h2><p style="color:var(--m)">Buscando /games no backend persistente.</p></div>
+  </main>
+  <aside class="box">
+    <h2>Top 3 agora</h2><div id="rank" class="rank"></div>
+    <div class="note"><b>Alerta:</b> quando bater ELITE MAX, toca som e destaca o card.</div>
+    <h3>Status Worker</h3><div id="workerDebug" class="debug">{}</div>
+    <h3>Histórico</h3><div class="row"><div class="stat"><span>Green</span><b id="greenCount">0</b></div><div class="stat"><span>Red</span><b id="redCount">0</b></div></div>
+  </aside>
+</div>
+</div>
+<div id="toast" class="toast">🔥 ENTRADA ELITE ENCONTRADA</div>
+<script>
+const $=id=>document.getElementById(id);let timer=null,lastData=null,currentTab='best',soundOn=false,lastEliteIds=new Set();
+$('backendUrl').value=localStorage.getItem('v31_backend')||$('backendUrl').value;
+function norm(v){return Number(String(v??'').replace(',','.'))||0}
+function hasNum(v){return v!==null&&v!==undefined&&v!==''&&!Number.isNaN(Number(String(v).replace(',','.')))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function setStatus(ok,msg){$('dot').className=ok?'dot ok':'dot';$('statusText').textContent=msg}
+function tickClock(){$('clock').textContent=new Date().toLocaleTimeString('pt-BR')}setInterval(tickClock,1000);tickClock();
+function beep(){if(!soundOn)return;try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g);g.connect(ctx.destination);o.start();setTimeout(()=>o.frequency.value=1180,120);setTimeout(()=>{o.stop();ctx.close()},420)}catch(e){}}
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',3500)}
+$('soundBtn').onclick=()=>{soundOn=true;beep();toast('🔊 Alerta sonoro ativado')};
+function classify(g){
+ const ht=hasNum(g.ht)?norm(g.ht):null,q3=hasNum(g.q3)?norm(g.q3):null,odd=hasNum(g.teamTotalOdd)?norm(g.teamTotalOdd):null,line=hasNum(g.teamTotalLine)?norm(g.teamTotalLine):null,totalProj=hasNum(g.totalProjection)?norm(g.totalProjection):null,homeProj=hasNum(g.homeProjection)?norm(g.homeProjection):null,awayProj=hasNum(g.awayProjection)?norm(g.awayProjection):null,homeScore=hasNum(g.homeScore)?norm(g.homeScore):null,awayScore=hasNum(g.awayScore)?norm(g.awayScore):null;
+ const oddMin=norm($('oddMin').value),oddMax=norm($('oddMax').value),htElite=norm($('htElite').value),htPremium=norm($('htPremium').value),q3Elite=norm($('q3Elite').value),q3Premium=norm($('q3Premium').value),overs=[norm($('over1').value),norm($('over2').value),norm($('over3').value)];
+ let score=0,reasons=[];
+ if(g.home&&g.away){score+=15;reasons.push('Times identificados.')}
+ if(odd!==null){score+=10;reasons.push(`Odd real ${odd.toFixed(2)}.`)}
+ if(odd!==null&&odd>=oddMin&&odd<=oddMax){score+=18;reasons.push('Odd dentro da faixa ideal.')}
+ if(line!==null){score+=10;reasons.push(`Linha atual ${line}.`)}
+ if(line!==null&&overs.some(o=>Math.abs(line-o)<=4)){score+=18;reasons.push('Linha próxima dos overs prioritários.')}
+ if(totalProj!==null){score+=12;reasons.push(`Projeção total ${totalProj}.`)}
+ if(totalProj!==null&&overs.some(o=>totalProj>=o)){score+=18;reasons.push('Projeção bate over prioritário.')}
+ if(ht!==null&&ht>=htElite){score+=25;reasons.push(`HT ${ht}: padrão ELITE MAX.`)}else if(ht!==null&&ht>=htPremium){score+=15;reasons.push(`HT ${ht}: padrão PREMIUM.`)}
+ if(q3!==null&&q3>=q3Elite){score+=22;reasons.push(`Q3 ${q3}: ritmo fortíssimo.`)}else if(q3!==null&&q3>=q3Premium){score+=13;reasons.push(`Q3 ${q3}: ritmo aceitável.`)}
+ if(homeProj!==null&&homeProj>=56){score+=12;reasons.push(`Casa projetada ${homeProj}+.`)}
+ if(awayProj!==null&&awayProj>=56){score+=12;reasons.push(`Fora projetada ${awayProj}+.`)}
+ if(homeScore!==null&&awayScore!==null&&(homeScore+awayScore)>=70){score+=10;reasons.push('Placar total já indica pace vivo.')}
+ if(homeScore!==null&&awayScore!==null&&(homeScore+awayScore)<60){score-=15;reasons.push('Risco: HT/ritmo baixo.')}
+ if(!reasons.length)reasons.push('Dados reais recebidos, mas ainda sem padrão forte.');
+ let level='RISCO',cls='risk',badge='br';if(score>=86){level='ELITE MAX';cls='elite';badge='be'}else if(score>=58){level='PREMIUM';cls='premium';badge='bp'}
+ return {...g,score:Math.max(0,Math.min(100,Math.round(score))),level,cls,badge,reasons,odd,line,totalProj,homeProj,awayProj,ht,q3}
+}
+async function load(){
+ try{
+  const base=$('backendUrl').value.trim().replace(/\/$/,'');localStorage.setItem('v31_backend',base);
+  const r=await fetch(base+'/games?t='+Date.now());const data=await r.json();
+  if(!r.ok||data.connected===false)throw new Error(data.error||'Worker não conectado');
+  lastData=data;setStatus(true,'Worker conectado');
+  $('realCount').textContent=(data.games||[]).length;
+  $('workerDebug').textContent=JSON.stringify(data.debug||{},null,2);
+  render(data);
+ }catch(e){setStatus(false,'Worker não conectado');$('list').className='empty';$('list').innerHTML=`<h2>Erro</h2><p style="color:var(--m)">${esc(e.message)}</p><p style="color:var(--m)">Suba o backend-worker e coloque a URL no campo da esquerda.</p>`}
+}
+function render(data){
+ const analyzed=(data.games||[]).map(classify).sort((a,b)=>b.score-a.score),elite=analyzed.filter(g=>g.level==='ELITE MAX');let cards=analyzed;
+ if(currentTab==='best')cards=analyzed.filter(g=>g.score>=35).slice(0,25);if(currentTab==='elite')cards=elite;if(currentTab==='premium')cards=analyzed.filter(g=>g.level==='PREMIUM');if(currentTab==='all')cards=analyzed.slice(0,100);
+ $('signalCount').textContent=cards.length;$('eliteCount').textContent=elite.length;renderRank(analyzed.slice(0,3));
+ for(const g of elite){if(!lastEliteIds.has(g.id)){beep();toast('🔥 ELITE MAX: '+g.home+' x '+g.away)}}lastEliteIds=new Set(elite.map(g=>g.id));
+ const list=$('list');if(!cards.length){list.className='empty';list.innerHTML=`<h2>Nenhum jogo no padrão agora</h2><p style="color:var(--m)">Worker conectado, mas nenhum jogo bateu esta aba. Veja “Todos Reais”.</p>`;return}
+ list.className='';list.innerHTML=cards.map(gameCard).join('');
+}
+function gameCard(g){return `<div class="game ${g.cls}"><div class="gt"><div><div class="teams">${esc(g.home)} x ${esc(g.away)}</div><div class="meta">${esc(g.competition||'Superbet')} • ${esc(g.period||'Ao vivo')} • ID ${esc(g.id||'-')}</div></div><div class="badge ${g.badge}">${g.level} ${g.score}/100</div></div><div class="metrics"><div class="metric"><span>HT</span><b>${g.ht??'-'}</b></div><div class="metric"><span>Q3</span><b>${g.q3??'-'}</b></div><div class="metric"><span>Odd</span><b>${g.odd??'-'}</b></div><div class="metric"><span>Linha</span><b>${g.line??'-'}</b></div><div class="metric"><span>Proj. Total</span><b>${g.totalProj??'-'}</b></div><div class="metric"><span>Casa/Fora</span><b>${g.homeProj??'-'} / ${g.awayProj??'-'}</b></div><div class="metric"><span>Placar</span><b>${g.homeScore??'-'}-${g.awayScore??'-'}</b></div></div><div class="reason">${g.reasons.map(esc).join('<br>')}</div><div class="actions"><button onclick="mark('${esc(g.id)}','green')">Marcar Green</button><button onclick="mark('${esc(g.id)}','red')">Marcar Red</button></div></div>`}
+function renderRank(top){$('rank').innerHTML=top.map((g,i)=>`<div class="rankItem"><b>${i+1}. ${esc(g.home)} x ${esc(g.away)}</b><small>${g.level} • ${g.score}/100 • odd ${g.odd??'-'} • linha ${g.line??'-'}</small></div>`).join('')||'<div class="rankItem"><small>Sem oportunidades agora.</small></div>'}
+function mark(id,result){const h=JSON.parse(localStorage.getItem('v31_hist')||'[]');h.push({id,result,at:new Date().toISOString()});localStorage.setItem('v31_hist',JSON.stringify(h.slice(-500)));updateHist()}
+function updateHist(){const h=JSON.parse(localStorage.getItem('v31_hist')||'[]');$('greenCount').textContent=h.filter(x=>x.result==='green').length;$('redCount').textContent=h.filter(x=>x.result==='red').length}
+document.querySelectorAll('[data-tab]').forEach(t=>t.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'));t.classList.add('active');currentTab=t.dataset.tab;if(lastData)render(lastData)});
+$('saveBtn').onclick=()=>{setup();load()};function setup(){clearInterval(timer);timer=setInterval(load,Math.max(3,norm($('refreshSec').value)||4)*1000)}updateHist();setup();load();
+</script>
+</body></html>

@@ -1,0 +1,7 @@
+{
+  "name": "ebasket-sniper-v31-worker-frontend",
+  "private": true,
+  "scripts": {
+    "build": "echo ready"
+  }
+}
